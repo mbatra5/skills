@@ -1,0 +1,54 @@
+{
+  "_comment": "Example scan config. Copy, edit, run: node cdp-scan.mjs --config ./scan-config.json. Expected values come from the design or token source, never from a previous scan. Check types: style, ratio, noHorizontalScroll, attributes, focusSkip, ariaSnapshot, motion, listeners, network, console, axe. Omit viewports to use mobile 375, tablet 768, desktop 1440.",
+  "component": "SignupForm",
+  "build": "4f2a9c1",
+  "playwrightProject": ".",
+  "url": "https://example.com/signup",
+  "root": "form#signup",
+  "outputDir": "./design-audit-evidence",
+  "viewports": [
+    { "label": "mobile", "width": 375, "height": 812 },
+    { "label": "tablet", "width": 768, "height": 1024 },
+    { "label": "desktop", "width": 1440, "height": 900 }
+  ],
+  "urlTemplate": "https://example.com/signup?theme={theme}",
+  "variations": [
+    { "label": "default", "params": { "theme": "light" } },
+    { "label": "dark", "params": { "theme": "dark" } },
+    { "label": "errorState", "url": "https://example.com/signup?demo=errors" }
+  ],
+  "checks": [
+    { "id": "UI-001", "type": "style", "selector": "form#signup button[type=submit]", "expect": { "background-color": "rgb(37, 99, 235)", "border-radius": "8px" } },
+    { "id": "UI-002", "type": "style", "variation": "dark", "selector": "form#signup", "expect": { "background-color": "rgb(17, 24, 39)" } },
+    { "id": "UI-003", "type": "style", "selector": "form#signup button[type=submit]", "state": "focus-visible", "expect": { "outline-style": "solid" } },
+    { "id": "UI-004", "type": "ratio", "viewport": "mobile", "selector": "form#signup .hero-image", "expect": 1.7778, "tolerance": 0.01 },
+    { "id": "EDGE-001", "type": "noHorizontalScroll", "viewport": "mobile" },
+    { "id": "A11Y-001", "type": "attributes", "variation": "errorState", "selector": "form#signup input[aria-invalid=true]", "expect": { "aria-describedby": "email-error" } },
+    { "id": "A11Y-002", "type": "axe" },
+    { "id": "SEC-001", "type": "network" },
+    { "id": "SEC-002", "type": "console" }
+  ],
+  "sweep": {
+    "primaryViewport": "desktop",
+    "tokensFile": null,
+    "liveTokens": true,
+    "pairwise": { "theme": ["light", "dark"], "lang": ["en", "de"] },
+    "maxPairwise": 8,
+    "baselineFile": null,
+    "allowlist": []
+  },
+
+  "_optional_storybook_comment": "Optional component-explorer adapter. Replace url/urlTemplate with these keys. Variation params become story args, and the sweep checks the story contract from index.json. See references/component-explorer.md.",
+  "_optional_storybook_example": {
+    "adapter": "storybook",
+    "storybook": {
+      "baseUrl": "https://storybook.example.com",
+      "storyId": "forms-signupform--default",
+      "contract": { "maxContent": "max|default", "container": "modal|container" }
+    },
+    "variations": [
+      { "label": "default", "params": {} },
+      { "label": "dark", "params": { "theme": "dark" } }
+    ]
+  }
+}
