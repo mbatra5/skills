@@ -1,0 +1,46 @@
+{
+  "_comment": "Reusable starter cases. A cases.json pulls groups with \"include\" and fills {page} and {component} from \"vars\". build-sheet.py numbers them after the component-specific rows. Drop a row with \"exclude\": [key]. Add a row here only when it applies unchanged to most components of that type.",
+  "groups": {
+    "content-driven": [
+      {"key": "auth-available", "category": "Author", "priority": "High", "platform": "Both", "scenario": ["Given I am logged in to the content editor as an author", "When I add content to each place the {component} is allowed", "Then I can select the {component}"], "notes": "Manual check - content editor."},
+      {"key": "auth-preview", "category": "Author", "priority": "Medium", "platform": "Both", "scenario": ["Given I have unpublished changes to a {component}", "When I open the page in preview", "Then I can see my unpublished changes"], "notes": "Manual check - preview."},
+      {"key": "func-field-mapping", "category": "Functional", "priority": "High", "platform": "Both", "scenario": ["Given a page contains a {component}", "When the page loads", "Then every authored field is shown"], "notes": "Checks the mapping of each content field to the rendered component."},
+      {"key": "neg-entry-missing", "category": "Negative", "priority": "High", "platform": "Both", "scenario": ["Given a {component} is missing required linked content", "When the page renders", "Then the block is not shown and the page still loads"], "notes": "Manual check - content editor."},
+      {"key": "neg-entry-unpublished", "category": "Negative", "priority": "High", "platform": "Both", "scenario": ["Given a {component} links to unpublished content", "When I view the live page", "Then the unpublished content is not shown and the page still loads"], "notes": "Manual check - content editor."},
+      {"key": "edge-multiple", "category": "Edge", "priority": "Low", "platform": "Both", "scenario": ["Given a page has two {component} blocks one after another", "When I view the page", "Then each block shows its own content and styling"], "notes": "Ids and labels stay unique per instance."}
+    ],
+    "a11y-common": [
+      {"key": "a11y-axe", "category": "Accessibility", "priority": "High", "platform": "Both", "scenario": ["Given I am on the \"{page}\" page", "When I run an automated accessibility scan", "Then there are no violations in the {component}"], "notes": ""},
+      {"key": "a11y-tab-order", "category": "Accessibility", "priority": "High", "platform": "Desktop", "scenario": ["Given I am on the \"{page}\" page", "When I press Tab through the {component}", "Then only interactive elements receive focus, in reading order"], "notes": "No stray tabindex."},
+      {"key": "a11y-reflow", "category": "Accessibility", "priority": "Medium", "platform": "Desktop", "scenario": ["Given I am on the \"{page}\" page", "When I zoom a 1280px window to 400%", "Then all content is readable without horizontal scrolling"], "notes": "WCAG 1.4.10 reflow."},
+      {"key": "a11y-contrast", "category": "Accessibility", "priority": "Medium", "platform": "Both", "scenario": ["Given I am on the \"{page}\" page", "When I check every text colour against its background", "Then all text meets WCAG AA contrast"], "notes": ""},
+      {"key": "a11y-screen-reader", "category": "Accessibility", "priority": "Medium", "platform": "Both", "scenario": ["Given a screen reader is running", "When I move through the {component}", "Then I hear the content in reading order with correct roles"], "notes": "Manual check - VoiceOver / NVDA."},
+      {"key": "edge-small-width", "category": "Edge", "priority": "Medium", "platform": "Mobile", "scenario": ["Given I am on the \"{page}\" page at the smallest supported width", "When the page loads", "Then the page does not scroll sideways"], "notes": "Use the project's smallest supported device width."},
+      {"key": "sec-console", "category": "Security", "priority": "High", "platform": "Both", "scenario": ["Given I am on the \"{page}\" page", "When the page loads", "Then there are no console errors"], "notes": ""},
+      {"key": "sec-author-html", "category": "Security", "priority": "Medium", "platform": "Both", "scenario": ["Given a user or author enters HTML tags in a text field of the {component}", "When the block renders", "Then the tags are shown as text and not run"], "notes": ""},
+      {"key": "perf-cls", "category": "Performance", "priority": "Medium", "platform": "Both", "scenario": ["Given I am on a page with a {component}", "When the page loads", "Then the block does not cause layout shift above 0.1"], "notes": ""},
+      {"key": "seo-outline", "category": "SEO", "priority": "High", "platform": "Both", "scenario": ["Given a page has a {component}", "When I check the heading outline", "Then the block's headings fit the outline without skipping a level"], "notes": ""},
+      {"key": "seo-crawlable", "category": "SEO", "priority": "Medium", "platform": "Both", "scenario": ["Given a page has a {component}", "When I view the page source", "Then the visible text is in the HTML as text"], "notes": ""}
+    ],
+    "text": [
+      {"key": "edge-long-heading", "category": "Edge", "priority": "Medium", "platform": "Both", "scenario": ["Given a {component} has a very long heading", "When I view it at the smallest and largest supported widths", "Then the heading wraps without overflowing the block"], "notes": ""},
+      {"key": "edge-long-word", "category": "Edge", "priority": "Medium", "platform": "Both", "scenario": ["Given a {component} has a single very long word", "When I view it at the smallest supported width", "Then the word breaks onto the next line instead of overflowing"], "notes": ""}
+    ],
+    "media": [
+      {"key": "a11y-decorative-image", "category": "Accessibility", "priority": "High", "platform": "Both", "scenario": ["Given I am on the \"{page}\" page", "When I inspect the images in the {component}", "Then decorative images are hidden from screen readers and content images have alt text"], "notes": ""},
+      {"key": "neg-image-missing", "category": "Negative", "priority": "High", "platform": "Both", "scenario": ["Given an image in the {component} is missing or deleted", "When I view the page", "Then the block shows without it and no broken image icon"], "notes": ""},
+      {"key": "neg-image-fails", "category": "Negative", "priority": "Medium", "platform": "Both", "scenario": ["Given an image in the {component} fails to load", "When I view the block", "Then no broken image icon is shown"], "notes": "Block the image request in browser developer tools."},
+      {"key": "sec-https", "category": "Security", "priority": "Medium", "platform": "Both", "scenario": ["Given I am on a page with a {component}", "When its images load", "Then every image is requested over HTTPS"], "notes": ""},
+      {"key": "perf-image-weight", "category": "Performance", "priority": "Low", "platform": "Both", "scenario": ["Given I am on a page with a {component} using real content images", "When the images load", "Then no image file is more than twice its displayed size"], "notes": "Use real content; demo or fixture images may not represent production."}
+    ],
+    "cta": [
+      {"key": "func-cta-navigates", "category": "Functional", "priority": "High", "platform": "Both", "scenario": ["Given I am on the \"{page}\" page", "When I click the call to action in the {component}", "Then the linked page opens in the expected target"], "notes": ""},
+      {"key": "a11y-cta-keyboard", "category": "Accessibility", "priority": "High", "platform": "Desktop", "scenario": ["Given I am on the \"{page}\" page", "When I focus the call to action and press Enter", "Then the link opens"], "notes": ""},
+      {"key": "a11y-cta-name", "category": "Accessibility", "priority": "High", "platform": "Both", "scenario": ["Given I am on the \"{page}\" page", "When I inspect the call to action's accessible name", "Then it describes the destination"], "notes": ""}
+    ],
+    "animated": [
+      {"key": "ux-reduced-motion", "category": "UX", "priority": "High", "platform": "Both", "scenario": ["Given my system is set to reduce motion", "When I open a page with a {component}", "Then the content is visible straight away with no animation"], "notes": "prefers-reduced-motion: reduce."},
+      {"key": "ux-revisit", "category": "UX", "priority": "Low", "platform": "Both", "scenario": ["Given the {component} has finished animating", "When I scroll away and back to it", "Then the content stays visible and does not flicker"], "notes": "Manual check."}
+    ]
+  }
+}
